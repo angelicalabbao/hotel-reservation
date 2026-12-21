@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Reservation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0e7ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 370px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #aaa;
+        }
+
+        h1 { color: #4338ca; }
+
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input, select { border: 1px solid #ccc; }
+
+        button {
+            background: #4338ca;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover { background: #312e81; }
+
+        #result {
+            background: #eef2ff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hotel Reservation</h1>
+
+    <input id="guest" placeholder="Guest Name">
+
+    <select id="room">
+        <option value="1000">Standard Room - ₱1,000/night</option>
+        <option value="2000">Deluxe Room - ₱2,000/night</option>
+        <option value="3500">Suite Room - ₱3,500/night</option>
+    </select>
+
+    <input type="number" id="nights" placeholder="Number of Nights">
+
+    <button onclick="reserve()">Reserve Room</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function reserve() {
+    let guest = document.getElementById("guest").value;
+    let room = document.getElementById("room");
+    let price = Number(room.value);
+    let nights = Number(document.getElementById("nights").value);
+
+    if (guest.trim() === "" ||
+        !Number.isInteger(nights) || nights <= 0) {
+        alert("Please enter valid reservation details!");
+        return;
+    }
+
+    let total = price * nights;
+
+    document.getElementById("result").innerHTML =
+        "Reservation Successful!" +
+        "<br>Guest Name: " + guest +
+        "<br>Room: " + room.options[room.selectedIndex].text +
+        "<br>Nights: " + nights +
+        "<br>Total Payment: ₱" + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
